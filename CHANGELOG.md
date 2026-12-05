@@ -1,0 +1,9 @@
+# Changelog
+
+## 1.0.0 — 100% UI Toolkit Edition
+
+- **Zero Odin Inspector dependency**: Rebuilt `GameEditorWindow` from scratch using Unity 6 UI Toolkit (`EditorWindow`, `TwoPaneSplitView`, `TreeView`, `InspectorElement`, `ObjectField`, `ToolbarSearchField`, `PopupField`).
+- **Zero IMGUI windows/overlays**: Rebuilt `LevelGridView` as a native UI Toolkit `VisualElement` with `Painter2D` rendering, pointer capture painting, zoom, and drag-and-drop; rebuilt `LevelEditorSceneOverlay` as a native UI Toolkit `Overlay`; stripped all IMGUI helpers from `StudioBrand`.
+- **Zero uGUI dependency**: Rebuilt `OverlayUI`, `SceneFlow`, `PrototypeHudController`, and `PrototypeFeedbackPresenter` with runtime `UIDocument`, self-contained `PanelSettings`, `RuntimePanelUtils.CameraTransformWorldToPanel`, and `Runtime/Resources/TappyTaleRuntimeUI.uss`.
+- **Updated Start Window**: Checks Game Editor (UI Toolkit), UI Toolkit Runtime, Input System, and URP readiness.
+- **100% asset & sample compatibility**: Preserved package ID (`com.tappytale.gamestudio`), namespaces, ScriptableObject types, serialized field names, and `.meta` GUIDs.

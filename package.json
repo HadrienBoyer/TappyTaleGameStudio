@@ -1,0 +1,25 @@
+{
+  "name": "com.tappytale.gamestudio",
+  "version": "1.0.0",
+  "displayName": "Tappy Tale Game Studio",
+  "description": "100% UI Toolkit game data and level authoring, ScriptableObject definitions, and in-scene level streaming for Unity 6 URP.",
+  "unity": "6000.6",
+  "unityRelease": "7f1",
+  "dependencies": {
+    "com.unity.inputsystem": "1.20.1",
+    "com.unity.render-pipelines.universal": "17.6.0",
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.animation": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.particlesystem": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Prototype",
+      "description": "A two-level URP prototype with a persistent player, asynchronous preparation, pickups and a key-locked chest.",
+      "path": "Samples~/Prototype"
+    }
+  ]
+}

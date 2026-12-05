@@ -1,0 +1,11 @@
+{
+  "name": "TappyTale.GameStudio.Editor",
+  "rootNamespace": "TappyTale",
+  "references": [
+    "TappyTale.Data",
+    "TappyTale.Runtime",
+    "Unity.RenderPipelines.Universal.Runtime"
+  ],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

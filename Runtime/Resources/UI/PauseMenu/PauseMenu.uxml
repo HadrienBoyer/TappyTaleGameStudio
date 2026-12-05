@@ -1,0 +1,131 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="PauseMenu.uss" />
+    <ui:VisualElement name="pauseBackdrop" class="pause-backdrop pause-hidden">
+        <ui:VisualElement name="pauseShell" class="pause-shell">
+            <!-- Left Navigation Rail -->
+            <ui:VisualElement name="navRail" class="pause-nav">
+                <ui:Label name="menuKicker" text="TAPPY TALE" class="pause-kicker" />
+                <ui:Label name="menuTitle" text="PAUSED" class="pause-title" />
+
+                <ui:VisualElement name="navGroup" class="pause-nav-group">
+                    <ui:Button name="resumeButton" text="Resume" class="pause-nav-btn pause-nav-btn-primary" />
+                    <ui:Button name="saveButton" text="Save Game" class="pause-nav-btn" />
+                    <ui:Button name="loadButton" text="Load Game" class="pause-nav-btn" />
+                    <ui:Label name="saveMetaLabel" text="No save file" class="pause-save-meta" />
+                    <ui:VisualElement class="pause-nav-divider" />
+                    <ui:Button name="mainMenuButton" text="Main Menu" class="pause-nav-btn" />
+                </ui:VisualElement>
+
+                <ui:Button name="quitButton" text="Quit Game" class="pause-nav-btn pause-nav-btn-danger" />
+            </ui:VisualElement>
+
+            <!-- Right Settings Content -->
+            <ui:VisualElement name="contentArea" class="pause-content">
+                <ui:VisualElement name="tabBar" class="pause-tabs">
+                    <ui:Button name="tabAudio" text="Audio" class="pause-tab-btn pause-tab-btn-active" />
+                    <ui:Button name="tabControls" text="Controls" class="pause-tab-btn" />
+                    <ui:Button name="tabGraphics" text="Graphics" class="pause-tab-btn" />
+                </ui:VisualElement>
+
+                <ui:ScrollView name="settingsScroll" class="pause-scroll">
+                    <!-- AUDIO TAB -->
+                    <ui:VisualElement name="panelAudio">
+                        <ui:Label text="AUDIO MIXER &amp; SOURCES" class="pause-section-title" />
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="Master Volume" class="pause-setting-label" />
+                            <ui:Slider name="masterVolumeSlider" low-value="0" high-value="1" value="1" class="pause-setting-slider" />
+                            <ui:Label name="masterVolumeValue" text="100%" class="pause-setting-value" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="Music Volume" class="pause-setting-label" />
+                            <ui:Slider name="musicVolumeSlider" low-value="0" high-value="1" value="0.8" class="pause-setting-slider" />
+                            <ui:Label name="musicVolumeValue" text="80%" class="pause-setting-value" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="SFX Volume" class="pause-setting-label" />
+                            <ui:Slider name="sfxVolumeSlider" low-value="0" high-value="1" value="1" class="pause-setting-slider" />
+                            <ui:Label name="sfxVolumeValue" text="100%" class="pause-setting-value" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="UI Volume" class="pause-setting-label" />
+                            <ui:Slider name="uiVolumeSlider" low-value="0" high-value="1" value="1" class="pause-setting-slider" />
+                            <ui:Label name="uiVolumeValue" text="100%" class="pause-setting-value" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="Ambience / Voice" class="pause-setting-label" />
+                            <ui:Slider name="ambienceVolumeSlider" low-value="0" high-value="1" value="0.9" class="pause-setting-slider" />
+                            <ui:Label name="ambienceVolumeValue" text="90%" class="pause-setting-value" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- CONTROLS TAB -->
+                    <ui:VisualElement name="panelControls" class="pause-hidden">
+                        <ui:Label text="CAMERA &amp; INPUT" class="pause-section-title" />
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="Mouse Sensitivity" class="pause-setting-label" />
+                            <ui:Slider name="mouseSensitivitySlider" low-value="0.1" high-value="5" value="1" class="pause-setting-slider" />
+                            <ui:Label name="mouseSensitivityValue" text="1.00x" class="pause-setting-value" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="Invert Y Axis" class="pause-setting-label" />
+                            <ui:Toggle name="invertYToggle" value="false" class="pause-setting-toggle" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="Camera Shake" class="pause-setting-label" />
+                            <ui:Toggle name="cameraShakeToggle" value="true" class="pause-setting-toggle" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+
+                    <!-- GRAPHICS & POST-PROCESS TAB -->
+                    <ui:VisualElement name="panelGraphics" class="pause-hidden">
+                        <ui:Label text="POST-PROCESSING &amp; DISPLAY" class="pause-section-title" />
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="Post-Processing" class="pause-setting-label" />
+                            <ui:Toggle name="postProcessToggle" value="true" class="pause-setting-toggle" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="Bloom" class="pause-setting-label" />
+                            <ui:Toggle name="bloomToggle" value="true" class="pause-setting-toggle" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="Vignette" class="pause-setting-label" />
+                            <ui:Toggle name="vignetteToggle" value="true" class="pause-setting-toggle" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="Quality Preset" class="pause-setting-label" />
+                            <ui:DropdownField name="qualityDropdown" class="pause-setting-dropdown" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="Fullscreen" class="pause-setting-label" />
+                            <ui:Toggle name="fullscreenToggle" value="true" class="pause-setting-toggle" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement class="pause-setting-row">
+                            <ui:Label text="VSync" class="pause-setting-label" />
+                            <ui:Toggle name="vsyncToggle" value="true" class="pause-setting-toggle" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:ScrollView>
+
+                <ui:VisualElement name="footerBar" class="pause-footer">
+                    <ui:Label name="statusLabel" text="Settings are saved automatically." class="pause-status" />
+                    <ui:Button name="resetDefaultsButton" text="Reset Defaults" class="pause-footer-btn" />
+                    <ui:Button name="closeButton" text="Close" class="pause-footer-btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

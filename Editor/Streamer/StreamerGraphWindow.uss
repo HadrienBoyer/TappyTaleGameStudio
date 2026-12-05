@@ -1,0 +1,46 @@
+.streamer-window GridBackground {
+    --grid-background-color: #202B26;
+    --line-color: rgba(77, 100, 84, 0.45);
+    --thick-line-color: #4D6454;
+}
+
+.graph-label {
+    padding: 5px 10px;
+    white-space: normal;
+    color: #DCDED4;
+    background-color: #202B26;
+}
+
+.streamer-toolbar {
+    padding: 3px 8px;
+    background-color: #202521;
+}
+
+.streamer-toolbar .unity-object-field__label, .streamer-toolbar .unity-toolbar-menu__text {
+    color: #F5F3ED;
+}
+
+.streamer-toolbar .unity-toolbar-menu {
+    background-color: #4D6454;
+}
+
+.streamer-window .unity-node {
+    min-width: 220px;
+    background-color: #202521;
+    border-width: 1px;
+    border-color: #4D6454;
+    border-radius: 5px;
+}
+
+.streamer-window .unity-node__title {
+    color: #F5F3ED;
+    background-color: #4D6454;
+}
+
+.streamer-window .unity-node:selected { border-color: #F36B3F; }
+
+.streamer-window .unity-node__extension {
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-bottom: 8px;
+}
