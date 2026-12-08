@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 — Importable Prototype Sample & Package Metadata
+
+- **Fixed Prototype sample import/reimport**: Un-ignored `Samples~/` in `.gitignore`, added `Samples~/Prototype/README.md`, and wired `PrototypeSampleAutoBuilder` + parameterized `PrototypeAssetGenerator.GenerateAll(targetRoot)` so Unity Package Manager displays a non-zero sample size with enabled **Import** / **Reimport** buttons and automatically generates the playable URP prototype inside the imported sample folder.
+- **Added package author metadata**: Set `author` (`Hadrien Boyer`) in `package.json` so Package Manager no longer displays `Author unknown`.
+
 ## 1.0.2 — Missing Meta File Fix
 
 - **Added `LICENSE.md.meta`**: Fixed Unity immutable package warning (`Asset Packages/com.tappytale.gamestudio/LICENSE.md has no meta file, but it's in an immutable folder`).
