@@ -23,19 +23,22 @@ namespace TappyTale.GameEditor
     public static class PrototypeAssetGenerator
     {
         public const string Root = GameAssetUtility.ProjectRoot + "/Prototype";
-        private const string TexturesFolder = Root + "/Textures";
-        private const string IconsFolder = TexturesFolder + "/Icons";
-        private const string MaterialsFolder = Root + "/Materials";
-        private const string AudioFolder = Root + "/Audio";
-        private const string VfxFolder = Root + "/VFX";
-        private const string PrefabsFolder = Root + "/Prefabs";
-        private const string DataFolder = Root + "/Data";
-        private const string AudioDataFolder = DataFolder + "/Audio";
-        private const string FeedbackDataFolder = DataFolder + "/Feedback";
-        private const string LevelsDataFolder = DataFolder + "/Levels";
-        private const string HotspotsDataFolder = DataFolder + "/Hotspots";
-        private const string ScenesFolder = Root + "/Scenes";
-        public const string PlayScenePath = ScenesFolder + "/PrototypePlay.unity";
+        public const string PlayScenePath = Root + "/Scenes/PrototypePlay.unity";
+
+        private static string activeRoot = Root;
+        private static string TexturesFolder => activeRoot + "/Textures";
+        private static string IconsFolder => TexturesFolder + "/Icons";
+        private static string MaterialsFolder => activeRoot + "/Materials";
+        private static string AudioFolder => activeRoot + "/Audio";
+        private static string VfxFolder => activeRoot + "/VFX";
+        private static string PrefabsFolder => activeRoot + "/Prefabs";
+        private static string DataFolder => activeRoot + "/Data";
+        private static string AudioDataFolder => DataFolder + "/Audio";
+        private static string FeedbackDataFolder => DataFolder + "/Feedback";
+        private static string LevelsDataFolder => DataFolder + "/Levels";
+        private static string HotspotsDataFolder => DataFolder + "/Hotspots";
+        private static string ScenesFolder => activeRoot + "/Scenes";
+        private static string ActivePlayScenePath => ScenesFolder + "/PrototypePlay.unity";
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int BaseMapId = Shader.PropertyToID("_BaseMap");
@@ -62,17 +65,39 @@ namespace TappyTale.GameEditor
         [MenuItem("Tools/Tappy Tale/Open Prototype Play Scene")]
         public static void OpenPlayScene()
         {
-            if (!File.Exists(PlayScenePath))
+            string scenePath = FindExistingPlayScenePath();
+            if (string.IsNullOrEmpty(scenePath))
             {
                 GenerateAll();
+                scenePath = PlayScenePath;
             }
             if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
             {
-                EditorSceneManager.OpenScene(PlayScenePath, OpenSceneMode.Single);
+                EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
             }
         }
 
-        public static GameDatabase GenerateAll()
+        private static string FindExistingPlayScenePath()
+        {
+            if (File.Exists(PlayScenePath)) return PlayScenePath;
+
+            const string samplesRoot = "Assets/Samples/Tappy Tale Game Studio";
+            if (Directory.Exists(samplesRoot))
+            {
+                string[] matches = Directory.GetFiles(samplesRoot, "PrototypePlay.unity", SearchOption.AllDirectories);
+                if (matches.Length > 0)
+                {
+                    Array.Sort(matches, StringComparer.OrdinalIgnoreCase);
+                    return matches[matches.Length - 1].Replace('\\', '/');
+                }
+            }
+
+            return null;
+        }
+
+        public static GameDatabase GenerateAll() => GenerateAll(Root);
+
+        public static GameDatabase GenerateAll(string targetRoot)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
@@ -80,6 +105,28 @@ namespace TappyTale.GameEditor
                 return null;
             }
 
+            string normalizedRoot = string.IsNullOrWhiteSpace(targetRoot)
+                ? Root
+                : targetRoot.Replace('\\', '/').TrimEnd('/');
+            if (!normalizedRoot.StartsWith("Assets/", StringComparison.Ordinal))
+            {
+                normalizedRoot = Root;
+            }
+
+            string previousRoot = activeRoot;
+            activeRoot = normalizedRoot;
+            try
+            {
+                return GenerateAllInternal();
+            }
+            finally
+            {
+                activeRoot = previousRoot;
+            }
+        }
+
+        private static GameDatabase GenerateAllInternal()
+        {
             EnsureAllFolders();
 
             // 1. Procedural Textures & Icons
@@ -419,7 +466,7 @@ namespace TappyTale.GameEditor
             // 8. Build Playable Prototype Scene
             BuildPrototypeScene(db, levelChannel, audioChannel, feedbackChannel, palette, playerData, hotspotSet, matFloor);
 
-            Debug.Log("[TappyTale] Prototype Kit generated successfully at " + Root + ". Open " + PlayScenePath + " and press Play!", db);
+            Debug.Log("[TappyTale] Prototype Kit generated successfully at " + activeRoot + ". Open " + ActivePlayScenePath + " and press Play!", db);
             return db;
         }
 
@@ -546,7 +593,7 @@ namespace TappyTale.GameEditor
             PrototypeHudController hud = hudGo.AddComponent<PrototypeHudController>();
             hud.ConfigureReferences(levelChannel, feedbackChannel, palette, gm);
 
-            EditorSceneManager.SaveScene(scene, PlayScenePath);
+            EditorSceneManager.SaveScene(scene, ActivePlayScenePath);
             EditorSceneManager.CloseScene(scene, true);
             if (previousScene.IsValid() && previousScene.isLoaded)
             {
@@ -1007,7 +1054,7 @@ namespace TappyTale.GameEditor
 
         private static void EnsureAllFolders()
         {
-            EnsureFolder(Root);
+            EnsureFolder(activeRoot);
             EnsureFolder(TexturesFolder);
             EnsureFolder(IconsFolder);
             EnsureFolder(MaterialsFolder);
@@ -1035,6 +1082,88 @@ namespace TappyTale.GameEditor
                 }
                 current = next;
             }
+        }
+    }
+
+    internal sealed class PrototypeSampleAutoBuilder : AssetPostprocessor
+    {
+        private static readonly System.Collections.Generic.HashSet<string> PendingRoots =
+            new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private static bool scheduled;
+
+        private static void OnPostprocessAllAssets(
+            string[] importedAssets,
+            string[] deletedAssets,
+            string[] movedAssets,
+            string[] movedFromAssetPaths)
+        {
+            if (importedAssets == null || importedAssets.Length == 0) return;
+
+            foreach (string assetPath in importedAssets)
+            {
+                if (!TryGetImportedSampleRoot(assetPath, out string sampleRoot)) continue;
+
+                string scenePath = sampleRoot + "/Scenes/PrototypePlay.unity";
+                bool isTargetedSampleImport = importedAssets.Length <= 4;
+                if (!File.Exists(scenePath) || isTargetedSampleImport)
+                {
+                    PendingRoots.Add(sampleRoot);
+                }
+            }
+
+            if (PendingRoots.Count > 0 && !scheduled)
+            {
+                scheduled = true;
+                EditorApplication.delayCall += ProcessPendingSamples;
+            }
+        }
+
+        private static void ProcessPendingSamples()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating)
+            {
+                EditorApplication.delayCall += ProcessPendingSamples;
+                return;
+            }
+
+            scheduled = false;
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                PendingRoots.Clear();
+                return;
+            }
+
+            string[] roots = new string[PendingRoots.Count];
+            PendingRoots.CopyTo(roots);
+            PendingRoots.Clear();
+
+            for (int i = 0; i < roots.Length; i++)
+            {
+                string sampleRoot = roots[i];
+                if (!Directory.Exists(sampleRoot)) continue;
+                GameDatabase db = PrototypeAssetGenerator.GenerateAll(sampleRoot);
+                if (db != null)
+                {
+                    EditorGUIUtility.PingObject(db);
+                }
+            }
+        }
+
+        private static bool TryGetImportedSampleRoot(string assetPath, out string sampleRoot)
+        {
+            sampleRoot = null;
+            if (string.IsNullOrEmpty(assetPath)) return false;
+            string normalized = assetPath.Replace('\\', '/');
+            const string prefix = "Assets/Samples/Tappy Tale Game Studio/";
+            const string suffix = "/Prototype/README.md";
+            if (!normalized.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) ||
+                !normalized.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            sampleRoot = normalized.Substring(0, normalized.Length - "/README.md".Length);
+            return true;
         }
     }
 }

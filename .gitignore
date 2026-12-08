@@ -2,3 +2,7 @@
 Thumbs.db
 *.swp
 *~
+!Samples~/
+!Samples~/**
+!Documentation~/
+!Documentation~/**

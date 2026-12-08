@@ -1,8 +1,12 @@
 {
   "name": "com.tappytale.gamestudio",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "displayName": "Tappy Tale Game Studio",
   "description": "100% UI Toolkit game data and level authoring, ScriptableObject definitions, and in-scene level streaming for Unity 6 URP.",
+  "author": {
+    "name": "Hadrien Boyer",
+    "url": "https://github.com/HadrienBoyer"
+  },
   "unity": "6000.6",
   "unityRelease": "7f1",
   "dependencies": {
