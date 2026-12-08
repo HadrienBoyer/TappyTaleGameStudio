@@ -1,6 +1,6 @@
 {
   "name": "com.tappytale.gamestudio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "Tappy Tale Game Studio",
   "description": "100% UI Toolkit game data and level authoring, ScriptableObject definitions, and in-scene level streaming for Unity 6 URP.",
   "unity": "6000.6",

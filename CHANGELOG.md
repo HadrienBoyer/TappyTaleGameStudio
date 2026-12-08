@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — Cloud Dev Environment Setup
+
+- **Repo-scoped cloud environment setup**: Added `.agents/environment.json` to automatically configure headless cloud sessions with CSharpier (`dotnet tool update -g csharpier`), PyYAML (`pyyaml`), and `$HOME/.dotnet/tools` on `PATH` for C# syntax checking and Unity `.meta`/YAML validation.
+
 ## 1.0.0 — 100% UI Toolkit Edition
 
 - **Zero Odin Inspector dependency**: Rebuilt `GameEditorWindow` from scratch using Unity 6 UI Toolkit (`EditorWindow`, `TwoPaneSplitView`, `TreeView`, `InspectorElement`, `ObjectField`, `ToolbarSearchField`, `PopupField`).
