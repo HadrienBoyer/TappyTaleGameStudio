@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — Missing Meta File Fix
+
+- **Added `LICENSE.md.meta`**: Fixed Unity immutable package warning (`Asset Packages/com.tappytale.gamestudio/LICENSE.md has no meta file, but it's in an immutable folder`).
+
 ## 1.0.1 — Cloud Dev Environment Setup
 
 - **Repo-scoped cloud environment setup**: Added `.agents/environment.json` to automatically configure headless cloud sessions with CSharpier (`dotnet tool update -g csharpier`), PyYAML (`pyyaml`), and `$HOME/.dotnet/tools` on `PATH` for C# syntax checking and Unity `.meta`/YAML validation.
