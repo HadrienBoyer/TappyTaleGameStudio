@@ -1,0 +1,3 @@
+{
+  "install": "(sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true) && (grep -qxF 'export PATH=\"$HOME/.dotnet/tools:$PATH\"' ~/.bashrc || echo 'export PATH=\"$HOME/.dotnet/tools:$PATH\"' >> ~/.bashrc) && export PATH=\"$HOME/.dotnet/tools:$PATH\" && dotnet tool update -g csharpier && python3 -m pip install --quiet --no-input pyyaml"
+}
